@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bounce Blast</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;overflow:hidden;display:grid;place-items:center;font-family:Arial,sans-serif;color:#fff;background:linear-gradient(135deg,#635bff,#b64cff,#ff5f9e)}.game{width:min(92vw,600px);padding:20px;text-align:center}.panel{padding:32px 24px;border:3px solid #ffffffaa;border-radius:30px;background:#ffffff2e;box-shadow:0 20px 60px #35126c66;backdrop-filter:blur(14px)}h1{margin:0 0 12px;font-size:clamp(2rem,8vw,4rem);text-shadow:0 4px #7b2ca8}p{font-size:1.1rem;line-height:1.5}.small{opacity:.8;font-size:.9rem}button{border:0;border-radius:999px;padding:15px 28px;margin:10px;color:#55206f;background:#fff;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 8px #d8b4ff,0 14px 25px #35126c55}button:hover{transform:translateY(-3px)}button:active{transform:translateY(4px);box-shadow:0 3px #d8b4ff}#playArea{display:none}#target{display:none;position:absolute;width:92px;height:92px;border:7px solid white;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 35% 30%,#fff,#ffe66d 18%,#ff7b54 48%,#ff3d81 75%);box-shadow:0 0 0 10px #ffffff33,0 0 35px #fff,0 15px 25px #4b167b88;animation:bounce .8s infinite alternate}#target:active{transform:scale(.8)}#counter{color:#fff36e;font-weight:900;font-size:1.3rem}#scare{display:none;position:fixed;inset:0;z-index:10;place-items:center;background:#050505;animation:flash .15s}#face{font-size:min(45vw,300px);filter:drop-shadow(0 0 20px red);animation:pop .25s ease-out}@keyframes bounce{from{transform:scale(.94) rotate(-6deg)}to{transform:scale(1.08) rotate(6deg)}}@keyframes pop{from{transform:scale(.2);filter:brightness(3)}to{transform:scale(1)}}@keyframes flash{from{background:#fff}to{background:#050505}}#again{display:none;position:fixed;z-index:11;left:50%;bottom:24px;transform:translateX(-50%)} </style>
+</head>
+<body>
+<main class="game">
+<section class="panel" id="intro">
+<h1>BOUNCE BLAST</h1>
+<p>Tap the colorful bubble <b>8 times</b> to win!</p>
+<p class="small">A tiny surprise is waiting at the end. Keep your volume comfortable.</p>
+<button id="start">LET'S PLAY</button>
+</section>
+
+<section class="panel" id="playArea">
+<h1>POP THE BUBBLE</h1>
+<p>Catch it before it moves! <span id="counter">0 / 8</span></p>
+</section>
+</main>
+
+<button id="target" aria-label="Pop the bubble"></button>
+
+<div id="scare" role="alert">
+<div id="face">😈</div>
+</div>
+
+<button id="again">PLAY AGAIN</button>
+
+<script>
+const intro=document.querySelector('#intro'),play=document.querySelector('#playArea'),target=document.querySelector('#target'),counter=document.querySelector('#counter'),scare=document.querySelector('#scare'),again=document.querySelector('#again');let taps=0,timer;
+function move(){let m=60;target.style.left=m+Math.random()*(innerWidth-m*2)+'px';target.style.top=m+Math.random()*(innerHeight-m*2)+'px'}
+function finish(){clearInterval(timer);target.style.display='none';scare.style.display='grid';again.style.display='block'}
+start.onclick=()=>{intro.style.display='none';play.style.display='block';target.style.display='block';taps=0;counter.textContent='0 / 8';move();timer=setInterval(move,850)}
+target.onclick=()=>{if(++taps>=8)finish();else{counter.textContent=taps+' / 8';move()}}
+again.onclick=()=>{scare.style.display='none';again.style.display='none';play.style.display='none';intro.style.display='block'}
+</script>
+</body>
+</html>
